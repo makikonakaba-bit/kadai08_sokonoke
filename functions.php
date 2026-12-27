@@ -31,16 +31,20 @@ function db_conn() {
 const LOGIN_TIME = 60 * 60 * 12;  // 12時間（秒で書く）
 
 function open_session() {
-  // ① 記録を置く場所を、このアプリ専用の sessions フォルダにする
+  // ① 番号札に、このアプリだけの名前を付ける（ほかの作品と混ざらないように）
+  session_name('SOKONOKE');
+
+  // ② 記録を置く場所を、このアプリ専用の sessions フォルダにする
   session_save_path(__DIR__ . '/sessions');
 
-  // ② 記録を12時間とっておく
+  // ③ 記録を12時間とっておく
   ini_set('session.gc_maxlifetime', LOGIN_TIME);
 
-  // ③ 番号札を、JavaScript から読めないようにする
-  session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
+  // ④ 番号札を、JavaScript から読めないようにする。さくらでは、https のときだけ送る
+  $secure = $_SERVER['HTTP_HOST'] !== 'localhost';
+  session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => $secure]);
 
-  // ④ セッションを始める
+  // ⑤ セッションを始める
   session_start();
 }
 
