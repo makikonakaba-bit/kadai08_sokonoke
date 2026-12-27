@@ -13,9 +13,9 @@ function readForm() {
 }
 
 // ③ 「一時保存しました」の文と、「書きかけを捨てる」ボタンを作る
-const saveNote = part('div', 'row', '');
+const saveNote = part('div', 'row save-note', '');
 const saveText = part('span', 'sub', '');
-const throwAway = part('button', '', '書きかけを捨てる');
+const throwAway = part('button', 'quiet', '書きかけを捨てる');
 throwAway.type = 'button';
 saveNote.append(saveText, throwAway);
 saveNote.hidden = true;

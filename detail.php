@@ -32,18 +32,18 @@ if ($result === false) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>そこのけ文章帖（PHP版）｜書き直す</title>
-   <link rel="stylesheet" href="style.css?v=19">
+   <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1 class="daisen">そこのけ文章帖</h1>
-        <div class="head-in">
-      <div class="row">
-        <a class="btn main" id="newTop" href="index.php">＋ 新しく書く</a>
-        <a class="btn" href="select.php">記事の棚</a>
-        <span class="sub"><?= h($_SESSION['name']) ?>さん　<a href="logout.php">ログアウト</a></span>
-      </div>
+    <div class="head-in">
+      <nav aria-label="おもな画面">
+        <a href="select.php">記事の棚</a>
+        <a href="index.php">新しく書く</a>
+        <span class="who"><?= h($_SESSION['name']) ?>さん <a href="logout.php">ログアウト</a></span>
+      </nav>
     </div>
   </header>
 
@@ -85,19 +85,22 @@ if ($result === false) {
     <button class="main" type="submit">書き直しを保存する</button>
   </form>
 
-  <p><a href="select.php">← 記事の棚にもどる</a></p>
+  <footer>
+    <a href="privacy.php">プライバシーポリシー</a>
+    <a href="contact.php">お問い合わせ</a>
+  </footer>
 </div>
 <?= kata_script() ?>
 
-<script src="voice.js"></script>
-<script src="draft.js?v=5"></script>
-<script src="check.js?v=2"></script>
-<script src="shiage.js?v=2"></script>
-<script src="kabe.js?v=6"></script>
-<script src="sozai.js"></script>
-<script src="steps.js"></script>
-<script src="autosave.js"></script>
-<script src="kakikake.js"></script>
+<script src="voice.js?v=2"></script>
+<script src="draft.js?v=6"></script>
+<script src="check.js?v=3"></script>
+<script src="shiage.js?v=3"></script>
+<script src="kabe.js?v=7"></script>
+<script src="sozai.js?v=2"></script>
+<script src="steps.js?v=2"></script>
+<script src="autosave.js?v=2"></script>
+<script src="kakikake.js?v=2"></script>
 
 </body>
 </html>

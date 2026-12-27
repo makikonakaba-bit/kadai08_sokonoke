@@ -144,9 +144,9 @@ function kata_script() {
 HTML;
 }
 
-// 日時を「12/24 16:04」の形にする
+// 日時を「12月24日 16:04」の形にする
 function when($datetime) {
-  return date('n/j H:i', strtotime($datetime));
+  return date('n月j日 H:i', strtotime($datetime));
 }
 
 // 本文の字数（空白はかぞえない）

@@ -5,7 +5,6 @@
 const review = document.createElement('div');
 review.className = 'review';
 review.innerHTML = `
-  <p class="sub">つながらないところが、面白いところかもしれません。直すか残すかは、自分で決めます。</p>
   <div class="ask">
     <button type="button" id="check">AIに矛盾を3つ挙げてもらう</button>
     <span class="sub" id="checkStatus" role="status"></span>

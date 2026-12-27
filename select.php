@@ -24,24 +24,25 @@ if ($status === false) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>そこのけ文章帖（PHP版）｜記事の棚</title>
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1 class="daisen">そこのけ文章帖</h1>
-       <div class="head-in">
-      <div class="row">
-        <a class="btn main" id="newTop" href="index.php">＋ 新しく書く</a>
-        <a class="btn" href="select.php">記事の棚</a>
-      </div>
-      <?php if (isset($_SESSION['user_id'])): ?>
-        <p class="sub"><?= h($_SESSION['name']) ?>さんの棚　<a href="logout.php">ログアウト</a></p>
-      <?php endif; ?>
+    <div class="head-in">
+      <nav aria-label="おもな画面">
+        <a href="select.php" aria-current="page">記事の棚</a>
+        <a href="index.php">新しく書く</a>
+        <span class="who"><?= h($_SESSION['name']) ?>さん <a href="logout.php">ログアウト</a></span>
+      </nav>
     </div>
   </header>
 
-  <h2>記事の棚</h2>
+  <div class="shelf-head">
+    <h2>記事の棚</h2>
+    <a class="btn main" href="index.php">新しく書く</a>
+  </div>
 
   <!-- ④ フラッシュメッセージ（スライド38・39）
        $_GET['msg'] が added なら「棚に入れました」、updated なら「書き直しを保存しました」、deleted なら「棚から消しました」
@@ -49,13 +50,13 @@ if ($status === false) {
 
   <?php if (isset($_GET['msg'])): ?>
     <?php if ($_GET['msg'] === 'added'): ?>
-      <p class="msg">棚に入れました</p>
+      <p class="msg" role="status">棚に入れました</p>
     <?php elseif ($_GET['msg'] === 'updated'): ?>
-      <p class="msg">書き直しを保存しました</p>
+      <p class="msg" role="status">書き直しを保存しました</p>
     <?php elseif ($_GET['msg'] === 'deleted'): ?>
-      <p class="msg">棚から消しました</p>
+      <p class="msg" role="status">棚から消しました</p>
     <?php elseif ($_GET['msg'] === 'login'): ?>
-      <p class="msg">ログインしました</p>
+      <p class="msg" role="status">ログインしました</p>
     <?php endif; ?>
   <?php endif; ?>
 
@@ -79,13 +80,13 @@ if ($status === false) {
       <li>
         <div class="info">
           <strong><?= h($result['title']) ?></strong>
-          <span class="sub"><?= h(KATA[kata_key($result['kata'])]['label']) ?>・<?= h(when($result['updated_at'])) ?>・本文<?= count_chars_ja($result['body']) ?>字</span>
+          <span class="sub"><?= h(KATA[kata_key($result['kata'])]['label']) ?> <span>本文<?= count_chars_ja($result['body']) ?>字</span> <span><?= h(when($result['updated_at'])) ?></span></span>
         </div>
         <div class="row">
-          <a class="btn" href="detail.php?id=<?= h($result['id']) ?>">開く</a>
+          <a class="btn" href="detail.php?id=<?= h($result['id']) ?>" aria-label="「<?= h($result['title']) ?>」を開く">開く</a>
           <form method="POST" action="delete.php" onsubmit="return confirm('この記事を消しますか？ 消すと、元にもどせません。')">
             <input type="hidden" name="id" value="<?= h($result['id']) ?>">
-            <button type="submit">消す</button>
+            <button class="quiet" type="submit" aria-label="「<?= h($result['title']) ?>」を消す">消す</button>
           </form>
         </div>
       </li>
@@ -95,9 +96,12 @@ if ($status === false) {
 
   </ul>
 
-  <p><a href="index.php">＋ 新しく書く</a></p>
+  <p class="empty">まだ、記事はありません。「新しく書く」から始められます。</p>
 
-  <p class="sub"><a href="privacy.php">プライバシーポリシー</a>　<a href="contact.php">お問い合わせ</a></p>
+  <footer>
+    <a href="privacy.php">プライバシーポリシー</a>
+    <a href="contact.php">お問い合わせ</a>
+  </footer>
 </div>
 
 <?php if (in_array($_GET['msg'] ?? '', ['added', 'updated'], true)): ?>
@@ -108,6 +112,6 @@ if ($status === false) {
 </script>
 <?php endif; ?>
 
-<script src="kakikake.js"></script>
+<script src="kakikake.js?v=2"></script>
 </body>
 </html>

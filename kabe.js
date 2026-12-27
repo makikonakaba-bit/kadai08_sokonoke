@@ -4,7 +4,6 @@
 // ① 壁打ちの画面を作る
 const kabe = part('div', 'kabe', '');
 kabe.innerHTML = `
-  <p class="sub">アイデアが浮かばないときの入口です。飛ばして、三つの箱から始めてもかまいません。</p>
   <div class="chat" id="chat" aria-live="polite"></div>
   <div class="madoguchi" id="kabeSafe" role="note" hidden>
     <strong>ひとりで抱えないでください</strong>
@@ -15,9 +14,9 @@ kabe.innerHTML = `
       <li>今すぐ危ないときは <a href="tel:119">119番</a></li>
     </ul>
   </div>
-  <textarea id="kabeText" placeholder="話す、または打ち込む" aria-label="ことのはに話すこと"></textarea>
+  <textarea id="kabeText" placeholder="ここに、思いつくままに" aria-label="ことのはに話すこと"></textarea>
   <div class="ask">
-    <button type="button" class="send" id="kabeSend">送る</button>
+    <button type="button" class="main" id="kabeSend">送る</button>
     <button type="button" id="kabeSort">話したことを、三つの箱に分ける</button>
     <span class="sub" id="kabeStatus" role="status"></span>
   </div>`;

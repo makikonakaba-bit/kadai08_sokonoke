@@ -18,7 +18,7 @@ paper.after(countRow);
 function drawCount(first) {
   const count = [...paper.value.replace(/\s/g, '')].length;  // 空白と改行は、数えない
   const goal = charsInput.value >= 300 && charsInput.value <= 4000 ? Number(charsInput.value) : 400;
-  const text = count + ' / ' + goal + '字';
+  const text = 'いま ' + count + '字（めやす ' + goal + '字）';
   if (countText.textContent !== text) countText.textContent = text;
   const reached = count >= goal;
   if (reached && hanko.hidden && !first) hanko.classList.add('pon');  // 届いた瞬間だけ、ぽんと押す

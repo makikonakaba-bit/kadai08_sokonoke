@@ -1,4 +1,4 @@
-// 音声入力：「🎤 話す」を押すと、「■ 止める」を押すまで聞きつづけて、箱に文字を入れる
+// 音声入力：「声で入れる」を押すと、「■ 止める」を押すまで聞きつづけて、箱に文字を入れる
 
 // ① ブラウザの「声を文字にする道具」を用意する
 const Voice = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -62,14 +62,15 @@ function listen(box, button) {
 // ④ 聞き終わったら、ボタンを元にもどす
 function finish(button) {
   rec = null;
-  button.textContent = '🎤 話す';
+  button.classList.remove('on');
+  button.textContent = '声で入れる';
 }
 
 // ⑤ 三つの箱に、1つずつボタンを付ける
 function addMic(box) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = '🎤 話す';
+  button.textContent = '声で入れる';
   box.after(button);
 
   button.addEventListener('click', () => {
@@ -84,6 +85,7 @@ function addMic(box) {
     }
     keep = true;
     button.textContent = '■ 止める';
+    button.classList.add('on');
     listen(box, button);
   });
 }

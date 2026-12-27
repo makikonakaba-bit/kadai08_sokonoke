@@ -17,10 +17,12 @@ const paperLabel = document.querySelector('label[for=body]');
 
 // ① 頼むボタンを作る（三つの箱の下に置く）
 const ask = document.createElement('div');
-ask.className = 'ask';
+ask.className = 'ask ai';
 ask.innerHTML = `
+  <h3>AIの下書き</h3>
+  <p class="sub">横目で見るための下書きです。使わずに、次へ進んでもかまいません。</p>
   <div class="totonoe">
-    <label for="chars">字数 <input id="chars" type="number" min="300" max="4000" step="100" inputmode="numeric" form="totonoe"> 字前後（300〜4000）</label>
+    <label for="chars">長さ <input id="chars" type="number" min="300" max="4000" step="100" inputmode="numeric" form="totonoe"> 字くらい（300〜4000字）</label>
     <span role="radiogroup" aria-label="文の終わり方">
       <label><input type="radio" name="tai" value="desu" form="totonoe"> です・ます</label>
       <label><input type="radio" name="tai" value="da" form="totonoe"> だ・である</label>
@@ -48,7 +50,7 @@ const desk = document.createElement('div');
 desk.className = 'desk';
 desk.innerHTML = `
   <div class="draft" hidden>
-    <div class="head"><h2>AIの下書き</h2><button type="button" id="away">そこのけ</button></div>
+    <div class="head"><h2>AIの下書き</h2><button type="button" id="away" aria-label="そこのけ（下書きをしまう）">そこのけ</button></div>
     <div class="aitext" tabindex="0" aria-label="AIの下書き"></div>
   </div>
   <div class="mine"><button type="button" id="back" hidden>AIの下書きを見る</button></div>`;

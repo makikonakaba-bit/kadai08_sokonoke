@@ -5,7 +5,7 @@
 const sozai = part('div', 'sozai', '');
 sozai.innerHTML = `
   <h2>素材</h2>
-  <p class="sub">壁打ちで話した、そのままの言葉です。見ながら、下の三つの箱に書き足せます。</p>
+  <p class="sub">壁打ちで話した、そのままの言葉です。見ながら、三つの箱に書き足せます。</p>
   <div class="groups"></div>`;
 kabe.after(sozai);
 const sozaiLog = form.elements.sozai;  // 素材を入れておく、見えない欄（index.php と detail.php にある）
